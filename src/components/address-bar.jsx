@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { Search, Mic, Camera, Sparkles } from 'lucide-react'
+import { Search, Mic, Camera, Sparkles, SearchSlash } from 'lucide-react'
 import "../App.css" // Import global CSS
 
 export default function AddressBar() {
@@ -23,7 +23,7 @@ export default function AddressBar() {
         <Mic size={16} className="address-bar-icon" />
         <Camera size={16} className="address-bar-icon" />
         <button className="ai-mode-button">
-          <Sparkles size={14} /> AI Mode
+          <SearchSlash size={14} /> AI Mode
         </button>
       </div>
     </div>

@@ -1,44 +1,46 @@
 "use client"
 
 import React, { useState, useCallback } from "react"
-import ChromeTopBar from "./chrome-top-bar"
-import ChromeContent from "./chrome-content"
-import { Minus, Square, X, Copy } from 'lucide-react'
-import "../App.css" // Import global CSS
-
-
+import TabSection from "./tab-section"
+import AddressBar from "./address-bar"
+import VerticalMenu from "./vertical-menu"
+import ChromeContent from './chrome-content'
+import { Minus, Square, X, Copy, ArrowLeft, ArrowRight, RotateCw, Star, MoreVertical, SearchCodeIcon, SearchCheckIcon, Puzzle, PuzzleIcon, LucidePuzzle, UserCircle, Lamp, FlaskConical, Sparkles, Pencil } from 'lucide-react'
+import "../App.css"
+import SearchBar from "./searchbar"
 
 export default function ChromeWindow() {
   const [isMaximized, setIsMaximized] = useState(false)
   const [isMinimized, setIsMinimized] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
+  const [showMenu, setShowMenu] = useState(false)
 
   const [tabs, setTabs] = useState([
-    { id: "tab-home", title: "New Tab", type: 'google', content: "Welcome to your new tab!" },
-    { id: "tab-v0", title: "v0", type: 'text', content: "This is the v0 tab content." },
+    { id: "tab-home", title: "New Tab", type: "google", content: "Welcome to your new tab!" },
+    { id: "tab-v0", title: "v0", type: "text", content: "This is the v0 tab content." },
   ])
   const [activeTabId, setActiveTabId] = useState(tabs[0].id)
 
+  // Window controls
   const handleMinimize = () => {
     setIsMinimized(true)
     setIsMaximized(false)
   }
-
   const handleMaximize = () => {
     setIsMaximized(!isMaximized)
     setIsMinimized(false)
   }
-
   const handleClose = () => {
     setIsVisible(false)
   }
 
+  // Tab controls
   const addTab = useCallback(() => {
     const newTabId = `tab-${Date.now()}`
     const newTab = {
       id: newTabId,
       title: `New Tab ${tabs.length + 1}`,
-      type: 'text',
+      type: "text",
       content: `Content for New Tab ${tabs.length + 1}`,
     }
     setTabs((prevTabs) => [...prevTabs, newTab])
@@ -51,7 +53,6 @@ export default function ChromeWindow() {
         alert("Cannot close the last tab!")
         return
       }
-
       const tabIndexToRemove = tabs.findIndex((tab) => tab.id === idToRemove)
       const newTabs = tabs.filter((tab) => tab.id !== idToRemove)
       setTabs(newTabs)
@@ -68,11 +69,9 @@ export default function ChromeWindow() {
     setActiveTabId(id)
   }, [])
 
-  const activeTab = tabs.find((tab) => tab.id === activeTabId) || tabs[0] // Fallback to first tab
+  const activeTab = tabs.find((tab) => tab.id === activeTabId) || tabs[0]
 
-  if (!isVisible) {
-    return null
-  }
+  if (!isVisible) return null
 
   return (
     <div
@@ -85,21 +84,10 @@ export default function ChromeWindow() {
         left: isMaximized ? "0" : "50%",
         transform: isMaximized ? "none" : "translate(-50%, -50%)",
         transition: "all 0.2s ease-in-out",
+        display: "flex",
+        flexDirection: "column",
       }}
     >
-      <div className="window-header">
-        <div className="window-controls">
-          <button className="control-button" onClick={handleMinimize}>
-            <Minus size={12} />
-          </button>
-          <button className="control-button " onClick={handleMaximize}>
-            {isMaximized ? <Copy size={12} /> : <Square size={12} />}
-          </button>
-          <button className="control-button" onClick={handleClose}>
-            <X size={12} />
-          </button>
-        </div>
-      </div>
       {isMinimized ? (
         <div className="minimized-bar">
           <span>Chrome Window</span>
@@ -107,14 +95,79 @@ export default function ChromeWindow() {
         </div>
       ) : (
         <>
-          <ChromeTopBar
-            tabs={tabs}
-            activeTabId={activeTabId}
-            onTabClick={handleTabClick}
-            onAddTab={addTab}
-            onRemoveTab={removeTab}
-          />
-          <ChromeContent activeTab={activeTab} />
+          {/* Row 1: Tabs + Window Controls */}
+          <div className="chrome-header">
+            <TabSection
+              tabs={tabs}
+              activeTabId={activeTabId}
+              onTabClick={handleTabClick}
+              onAddTab={addTab}
+              onRemoveTab={removeTab}
+            />
+            <div className="window-controls ">
+              <button className="control-button" onClick={handleMinimize}>
+                <Minus size={12} />
+              </button>
+              <button className="control-button" onClick={handleMaximize}>
+                {isMaximized ? <Copy size={12} /> : <Square size={12} />}
+              </button>
+              <button className="control-button" onClick={handleClose}>
+                <X size={12} />
+              </button>
+            </div>
+          </div>
+
+          {/* Row 2: Navigation Bar */}
+          <div className="navigation-bar flex items-center">
+            <div className="nav-icons-left flex">
+              <button className="nav-icon-button"><ArrowLeft size={16} /></button>
+              <button className="nav-icon-button"><ArrowRight size={16} /></button>
+              <button className="nav-icon-button"><RotateCw size={16} /></button>
+            </div>
+           <SearchBar/>
+            <div className="nav-icons-right">
+              <button className="nav-icon-button"><Puzzle size={16} /></button>
+              <div className="seprater"></div>
+              <button className="nav-icon-button"><UserCircle size={16}/></button>
+              <button className="nav-icon-button" onClick={() => setShowMenu(!showMenu)}>
+                <MoreVertical size={16} />
+              </button>
+              {showMenu && <VerticalMenu onClose={() => setShowMenu(false)} />}
+            </div>
+          </div>
+
+          {/* Row 3: Page Content */}
+            <div class="top-bar">
+  <div class="top-links">
+    <a href="#">Gmail</a>
+    <a href="#">Images</a>
+  </div>
+  <div class="top-icons">
+    <button class="icon-btn">
+    <FlaskConical size={18}/>
+    </button>
+    <button class="icon-btn grid-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" height="20" width="20" fill="currentColor" viewBox="0 0 24 24">
+        <circle cx="5" cy="5" r="2"/>
+        <circle cx="12" cy="5" r="2"/>
+        <circle cx="19" cy="5" r="2"/>
+        <circle cx="5" cy="12" r="2"/>
+        <circle cx="12" cy="12" r="2"/>
+        <circle cx="19" cy="12" r="2"/>
+        <circle cx="5" cy="19" r="2"/>
+        <circle cx="12" cy="19" r="2"/>
+        <circle cx="19" cy="19" r="2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+          <div className="chrome-content flex-1 overflow-auto">
+            
+            <ChromeContent activeTab={activeTab} />
+          </div>
+           <button className="customize-chrome-button">
+          <Pencil size={14} /> Customize Chrome
+        </button>
         </>
       )}
     </div>

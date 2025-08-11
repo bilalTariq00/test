@@ -33,7 +33,7 @@ export default function ChromeTopBar({ tabs, activeTabId, onTabClick, onAddTab, 
           </button>
         </div>
         <AddressBar />
-        <div style={{ position: 'relative' }}> {/* This div provides the positioning context for the menu */}
+        <div className="nav-icons-left"> 
           <button className="nav-icon-button" onClick={() => setShowMenu(!showMenu)}>
             <Star size={16} />
           </button>
