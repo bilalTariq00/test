@@ -433,9 +433,8 @@ box-shadow: 1px -1px 0 0 rgb(240, 240, 240); /* match nav bar */
   gap: 20px;
 }
 
-.chrome-content.google-page {
-  /* Specific styles for the Google page layout */
-}
+
+
 
 .google-logo {
   font-size: 80px;
